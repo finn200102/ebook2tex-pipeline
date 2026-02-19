@@ -1,0 +1,51 @@
+\documentclass[11pt,a5paper,twoside,openright]{book}
+
+\input{preamble.tex}
+
+% =====================================================
+% Title, author, and series information
+% =====================================================
+\hypersetup{
+  pdftitle  = {((( title )))},
+  pdfauthor = {((( author )))},
+  %pdfsubject={Fantasy novel; The Green Bone Saga, Book Two}
+}
+
+% Title page information (templated)
+\title{((( title )))}
+\author{((( author )))}
+\date{((( date )))}
+
+\newcommand{\booksubtitle}{}
+\newcommand{\seriesname}{((( series )))}
+\newcommand{\seriestag}{Book ((( number ))) of the \seriesname}
+
+\input{part/chaptertitle.tex}
+\input{part/ornament.tex}
+\input{part/title.tex}
+\input{part/header.tex}
+
+
+\begin{document}
+
+\frontmatter
+%\makehalftitle
+\maketitle
+
+\mainmatter
+
+% =====================================================
+% Chapters start here
+% =====================================================
+
+
+((* for chapter in chapters *))
+\input{((( chapter )))}
+((* endfor *))
+
+
+% --- OPTIONAL: pad to a multiple of 16 pages for signatures ---
+% If your final count isn't divisible by 16/32, add blanks like:
+% \cleardoublepage\null\thispagestyle{empty}\cleardoublepage
+
+\end{document}

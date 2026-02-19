@@ -1,0 +1,25 @@
+\makeatletter
+
+\newcommand*\@ifemptyarg[3]{\edef\@temp{#1}\ifx\@temp\@empty #2\else #3\fi}
+
+\def\@makechapterhead#1{%
+  \@ifemptyarg{#1}{\relax}{%
+    \vspace*{3ex}%
+    \@mkboth{\MakeUppercase{Chapter \thechapter}}{\MakeUppercase{#1}}%
+    \noindent\parbox{\textwidth}{\centering{\chapterfont\Large\textsc{Chapter \thechapter}}}\par
+    \vspace{1.0ex}%
+    \noindent\parbox{\textwidth}{\centering{\chapterfont\huge\itshape #1}}\par
+    \chapterornament
+  }%
+}
+
+\def\@makeschapterhead#1{%
+  \@ifemptyarg{#1}{\relax}{%
+    \vspace*{2.5ex}%
+    \@mkboth{\MakeUppercase{#1}}{\MakeUppercase{#1}}%
+    \noindent\parbox{\textwidth}{\centering{\chapterfont\LARGE\itshape #1}}\par
+  }%
+}
+
+\makeatother
+

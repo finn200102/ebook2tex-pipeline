@@ -1,0 +1,59 @@
+% Letterspacing helper
+\newcommand{\lsdisplay}[1]{%
+  \ifLuaTeX
+    {\addfontfeatures{LetterSpace=8}#1}%
+  \else\ifXeTeX
+    {\addfontfeatures{LetterSpace=8}#1}%
+  \else
+    {\textls[150]{#1}}%
+  \fi\fi
+}
+
+
+% Redefine \maketitle
+\makeatletter
+\renewcommand{\maketitle}{%
+  \cleardoublepage
+  \thispagestyle{empty}%
+  \begin{center}
+    \vspace*{6mm}
+    % Series tag
+    {\large\chapterfont\lsdisplay{\textsc{\seriestag}} \par}
+    \vspace{8mm}
+    % Single (top) ornament
+    \titleornament
+    \vspace{7mm}
+    % Title
+    {\chapterfont\Huge\itshape \lsdisplay{\MakeUppercase{\@title}} \par}
+    \vspace{2.5mm}
+    % Optional subtitle
+    {\Large\itshape \@ifundefined{booksubtitle}{}{%
+      \@ifempty{\booksubtitle}{}{%
+        \vspace{1mm}\booksubtitle\par}}}
+    \vspace{12mm}
+    % Author
+    {\LARGE \lsdisplay{\textsc{\@author}} \par}
+    \vfill
+    % Date only (publisher line removed)
+    {\small \@date \par}
+    \vspace*{8mm}
+  \end{center}
+  \cleardoublepage
+}
+\makeatother
+
+
+% Optional half-title
+\newcommand{\makehalftitle}{%
+  \cleardoublepage\thispagestyle{empty}%
+  \vspace*{0.33\textheight}
+  \begin{center}
+    {\chapterfont\Large\lsdisplay{\textsc{\seriestag}}\par}
+    \vspace{4mm}
+    {\chapterfont\Huge\itshape \lsdisplay{\MakeUppercase{\thetitle}}\par}
+  \end{center}
+  \cleardoublepage
+}
+
+
+

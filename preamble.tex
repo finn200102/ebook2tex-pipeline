@@ -1,0 +1,102 @@
+
+% --- Engine detection (fonts) ---
+\usepackage{iftex}
+\ifLuaTeX
+  \usepackage{fontspec}
+  \setmainfont{EB Garamond}[Ligatures=TeX, StylisticSet=1, Numbers=OldStyle]
+  \newfontfamily\chapterfont{IM FELL English SC}
+\else\ifXeTeX
+  \usepackage{fontspec}
+  \setmainfont{EB Garamond}[Ligatures=TeX, StylisticSet=1, Numbers=OldStyle]
+  \newfontfamily\chapterfont{IM FELL English SC}
+\else
+  \usepackage[utf8]{inputenc}
+  \usepackage[T1]{fontenc}
+  \usepackage{tgpagella}
+  \usepackage{newpxmath}
+  \newcommand{\chapterfont}{}%
+\fi\fi
+
+% --- Language & typography ---
+\usepackage[english]{babel}
+\usepackage{microtype}
+\microtypesetup{protrusion=true,expansion=true}
+\usepackage{csquotes}
+\usepackage{graphicx}
+\usepackage{emptypage}
+\usepackage{fancyhdr}
+\usepackage{xurl}
+\usepackage{lettrine}
+\usepackage{pgfornament}
+\usepackage{fmtcount}
+\usepackage{enumitem}
+
+
+\newcommand{\scenebreak}{%
+  \vspace{1em}
+  \begin{center}
+  \rule{3cm}{0.4pt}
+  \end{center}
+  \vspace{1em}
+}
+
+
+% --- ToC formatting ---
+\usepackage{tocloft}
+\renewcommand{\cftchappresnum}{Chapter\ }
+\renewcommand{\cftchapaftersnum}{\space}
+\renewcommand{\cftchapnumwidth}{6.5em}
+
+% --- Safe no-op bib/cite ---
+\makeatletter
+\providecommand{\cite}[2][]{\@gobble}
+\providecommand{\bibliography}[1]{}
+\providecommand{\bibliographystyle}[1]{}
+\makeatother
+
+
+% lettrine
+\usepackage{xcolor}
+
+% spacing & proportions
+\setlength{\DefaultNindent}{0pt}
+\setlength{\DefaultFindent}{0.25em}
+\setcounter{DefaultLoversize}{20}
+
+% drop cap style
+\renewcommand{\LettrineFontHook}{%
+  \color{balck!60!black}\bfseries
+}
+
+\renewcommand{\LettrineTextFont}{\itshape}
+
+
+% --- Page geometry ---
+\usepackage{geometry}
+\geometry{
+  paper=a5paper,
+  inner=15mm, outer=12mm,
+  top=25mm, bottom=22mm,
+  headsep=10mm, footskip=10mm,
+  bindingoffset=2mm
+}
+
+% --- Paragraphs & layout ---
+\emergencystretch=3em
+\tolerance=1500
+\hbadness=10000
+\usepackage{setspace}
+\setstretch{1.05}
+\setlength{\parindent}{1.05em}
+\setlength{\parskip}{0pt}
+\raggedbottom
+
+% --- Widows & orphans ---
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\brokenpenalty=5000
+
+% --- PDF metadata & links ---
+\usepackage[hidelinks]{hyperref}
+
