@@ -1,8 +1,41 @@
 import os
 import subprocess
 import glob
+import re
 
 import yaml
+
+
+def similarity(s1, s2):
+    s1, s2 = s1.lower().strip(), s2.lower().strip()
+    if s1 == s2:
+        return 1.0
+    if not s1 or not s2:
+        return 0.0
+    matching = sum(1 for a, b in zip(s1, s2) if a == b)
+    return matching / max(len(s1), len(s2))
+
+
+def clean_duplicate_title(tex_file, chapter_title):
+    with open(tex_file, "r", encoding="utf-8") as f:
+        lines = f.readlines()
+
+    if len(lines) < 2:
+        return
+
+    for i, line in enumerate(lines):
+        if line.strip().startswith("\\chapter{"):
+            for j in range(i + 1, min(i + 6, len(lines))):
+                check_line = lines[j].strip()
+                if not check_line:
+                    continue
+                if similarity(check_line, chapter_title) >= 0.9:
+                    lines[j] = ""
+                    break
+            break
+
+    with open(tex_file, "w", encoding="utf-8") as f:
+        f.writelines(lines)
 
 
 def split_book():
@@ -54,6 +87,14 @@ def split_book():
         with open(tex_file, "w", encoding="utf-8") as f:
             f.write(f"\\chapter{{{title}}}\n\n")
             f.write(content)
+
+        clean_duplicate_title(tex_file, title)
+
+    print("Cleaning up intermediate files...")
+    for epub_file in epub_files:
+        os.remove(epub_file)
+        txt_file = os.path.splitext(epub_file)[0] + ".txt"
+        os.remove(txt_file)
 
     print(f"Done! Chapters saved to {chapters_dir}")
 

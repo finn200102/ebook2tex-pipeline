@@ -37,8 +37,7 @@ def create_book():
 
     chapters_dir = os.path.join(project_folder, "chapters")
     chapters_list = [
-        f"{project_folder}/chapters/{j + 1:04d}-split.tex"
-        for j in range(len(os.listdir(chapters_dir)))
+        f"chapters/{j + 1:04d}-split.tex" for j in range(len(os.listdir(chapters_dir)))
     ]
 
     rendered = template.render(
@@ -59,6 +58,10 @@ def create_book():
     dest_part = os.path.join(project_folder, "parts")
     if os.path.exists("parts") and not os.path.exists(dest_part):
         shutil.copytree("parts", dest_part)
+
+    dest_preamble = os.path.join(project_folder, "preamble.tex")
+    if os.path.exists("preamble.tex") and not os.path.exists(dest_preamble):
+        shutil.copy2("preamble.tex", dest_preamble)
 
 
 if __name__ == "__main__":
