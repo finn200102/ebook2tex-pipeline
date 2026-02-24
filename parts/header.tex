@@ -1,16 +1,14 @@
 % --- Headers & footers ---
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[LE,RO]{\thepage}
-\fancyhead[LO]{\nouppercase{\rightmark}}
-\fancyhead[RE]{\nouppercase{\leftmark}}
-\setlength{\headheight}{15pt}
-\renewcommand{\sectionmark}[1]{\markright{\thesection\quad #1}}
+\fancyhead[C]{\nouppercase{\leftmark}}
+\fancyfoot[C]{\thepage}
+\footskip=15pt
+\def\headrulewidth{0pt}
 \fancypagestyle{plain}{%
   \fancyhf{}
-  \fancyhead[LE,RO]{\thepage}
-  \fancyhead[LO]{\nouppercase{\rightmark}}
-  \fancyhead[RE]{\nouppercase{\leftmark}}
-  \renewcommand{\headrulewidth}{0pt}
+  \fancyhead[C]{\nouppercase{\leftmark}}
+  \fancyfoot[C]{\thepage}
+  \def\headrulewidth{0pt}
 }
 
